@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Your Brain on ChatGPT — 연구 요약 & 수업 설계 가이드</title>
+  <style>
+    :root{
+      --bg: #f7fafc;
+      --card:#ffffff;
+      --ink:#0f172a;
+      --muted:#475569;
+      --accent:#2563eb;
+      --accent-2:#22c55e;
+      --accent-3:#f59e0b;
+      --ring: rgba(37, 99, 235, .3);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif;
+      color:var(--ink); background: radial-gradient(1200px 600px at 10% -10%, #eff6ff, transparent),
+                           radial-gradient(1200px 800px at 120% 20%, #ecfeff, transparent), var(--bg);
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px; margin:0 auto; padding:24px}
+    header{position:sticky; top:0; backdrop-filter: blur(8px); background:linear-gradient(#ffffffcc,#ffffffcc); border-bottom:1px solid #e2e8f0; z-index:20}
+    .hdr{display:flex; gap:16px; align-items:center; justify-content:space-between; max-width:1100px; margin:0 auto; padding:14px 24px}
+    .title{display:flex; align-items:center; gap:12px}
+    .logo{width:36px; height:36px; background:conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent)); border-radius:12px}
+    h1{font-size:20px; margin:0}
+    .toolbar{display:flex; gap:8px; align-items:center}
+    button, .btn{appearance:none; border:1px solid #d1d5db; background:#fff; color:#111827; padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:600}
+    button:hover, .btn:hover{box-shadow:0 1px 0 rgba(0,0,0,.06)}
+    .primary{background:var(--accent); color:#fff; border-color:transparent}
+    .grid{display:grid; gap:16px}
+    .hero{display:grid; gap:16px; grid-template-columns: 1.1fr .9fr}
+    .card{background:var(--card); border:1px solid #e5e7eb; border-radius:18px; padding:20px; box-shadow: 0 6px 20px rgba(2,6,23,.04)}
+    h2{margin:0 0 10px; font-size:24px}
+    h3{margin:0 0 8px; font-size:18px}
+    p{margin:8px 0; color:#0f172a}
+    .muted{color:var(--muted)}
+    .kpi{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px}
+    .kpi .card{padding:16px}
+    .kpi .num{font-size:20px; font-weight:800}
+    .tag{display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:4px 8px; border-radius:999px; border:1px solid #e5e7eb; background:#fff}
+    .toc{position:sticky; top:76px}
+    .toc a{display:block; padding:8px 10px; border-radius:10px; color:#334155}
+    .toc a.active, .toc a:hover{background:#eef2ff; color:#111827}
+    section{scroll-margin-top:90px}
+    .pill{font-size:12px; font-weight:700; color:#0ea5e9; letter-spacing:.06em}
+    .list{display:grid; grid-template-columns: 1fr 1fr; gap:16px}
+    .check li{margin:8px 0}
+    .check li::marker{content:"✔  "; color:var(--accent-2)}
+    .warn li::marker{content:"⚑  "; color:#ef4444}
+    table{width:100%; border-collapse:collapse; border:1px solid #e5e7eb; border-radius:14px; overflow:hidden}
+    th, td{padding:12px 10px; border-bottom:1px solid #e5e7eb; text-align:left; vertical-align:top}
+    thead th{background:#f8fafc; font-size:13px; color:#475569}
+    tbody tr:hover{background:#fafafa}
+    .icon{width:22px; height:22px; display:inline-block; vertical-align:-4px}
+    .callout{border-left:4px solid var(--accent); padding:10px 14px; background:#f8fbff; border-radius:10px}
+    .code{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; background:#0b1020; color:#e5e7eb; border-radius:14px; padding:14px; overflow:auto}
+    footer{color:#64748b; font-size:12px; padding:24px 0}
+    .badge{display:inline-flex; align-items:center; gap:6px; background:#ecfeff; color:#0e7490; border:1px solid #a5f3fc; border-radius:999px; padding:2px 8px; font-size:12px}
+    .chips{display:flex; flex-wrap:wrap; gap:8px}
+    .chips .chip{background:#f1f5f9; border:1px solid #e2e8f0; border-radius:999px; padding:6px 10px; font-size:12px}
+    .two{display:grid; grid-template-columns: 1fr 1fr; gap:16px}
+    .three{display:grid; grid-template-columns: repeat(3,1fr); gap:16px}
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+    .note{font-size:12px; color:#64748b}
+
+    /* Dark mode */
+    .dark{--bg:#0b1220; --card:#0f172a; --ink:#e5e7eb; --muted:#94a3b8; --ring: rgba(59,130,246,.3)}
+    .dark body{background: radial-gradient(1200px 600px at 10% -10%, #0b1a37, transparent),
+                          radial-gradient(1200px 800px at 120% 20%, #062933, transparent),
+                          #0b1220}
+    .dark .card{border-color:#1f2937}
+    .dark thead th{background:#0b1220; color:#a3b2c2}
+    .dark tbody tr:hover{background:#0b1220}
+    .dark .toc a{color:#94a3b8}
+    .dark .toc a.active, .dark .toc a:hover{background:#111d34; color:#e6edf5}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero{grid-template-columns: 1fr}
+      .kpi{grid-template-columns: 1fr}
+      .list, .two, .three{grid-template-columns: 1fr}
+      .toc{position:static}
+    }
+    @media print{
+      header, .toolbar{display:none}
+      body{background:#fff}
+      .card{box-shadow:none; border-color:#e5e7eb}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr">
+      <div class="title">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>Your Brain on ChatGPT — 연구 요약 & 수업 설계 가이드</h1>
+      </div>
+      <div class="toolbar">
+        <button id="printBtn" title="PDF로 저장">PDF로 저장</button>
+        <button id="darkBtn" class="primary" title="다크 모드 전환">다크 모드</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="grid" style="grid-template-columns: 240px 1fr; align-items:start">
+      <nav class="toc card" aria-label="페이지 목차">
+        <div class="pill">OVERVIEW</div>
+        <a href="#tldr" class="active">요약(TL;DR)</a>
+        <a href="#design">연구 설계</a>
+        <a href="#findings">핵심 결과</a>
+        <a href="#strengths">강점 · 한계</a>
+        <a href="#class">교실 적용</a>
+        <a href="#future">후속 연구</a>
+        <a href="#conclusion">결론</a>
+        <a href="#appendix">부록(템플릿)</a>
+      </nav>
+
+      <main class="grid" style="gap:20px">
+        <!-- HERO -->
+        <section id="tldr" class="card">
+          <div class="pill">요약</div>
+          <h2>한 눈에 보는 결론</h2>
+          <p class="muted">AI는 글을 빨리 다듬어 주지만, <strong>기억·소유감·뇌 네트워크 동원</strong>에 비용(인지 부채)이 생길 수 있습니다. 수업 설계를 바꾸면 그 비용을 줄일 수 있습니다.</p>
+          <div class="kpi">
+            <div class="card">
+              <h3>뇌 연결성</h3>
+              <p class="muted">브레인 ▶ 검색 ▶ LLM 순으로 신경 네트워크 동원이 강함.</p>
+              <div class="chips">
+                <span class="chip">브레인 가장 큼</span>
+                <span class="chip">LLM 가장 작음</span>
+              </div>
+            </div>
+            <div class="card">
+              <h3>기억·정확 인용</h3>
+              <p class="muted">LLM 사용 집단은 본인 글을 정확히 인용하는 능력이 유의하게 낮음.</p>
+              <div class="chips">
+                <span class="chip">교차 세션에서도 유지</span>
+              </div>
+            </div>
+            <div class="card">
+              <h3>소유감 & 언어 다양성</h3>
+              <p class="muted">LLM 글은 서로 더 비슷해짐(동질성↑). 브레인 집단은 소유감 가장 높음.</p>
+              <div class="chips">
+                <span class="chip">동질성 증가</span>
+                <span class="chip">소유감 격차</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DESIGN -->
+        <section id="design" class="card">
+          <div class="pill">연구 설계</div>
+          <h2>무엇을 했나</h2>
+          <div class="two">
+            <div>
+              <h3>참가자 & 조건</h3>
+              <ul class="check">
+                <li>성인 54명(보스턴권 5개 대학), 무작위로 3집단 배정</li>
+                <li><strong>브레인</strong>: 도구 제한 없음(실제론 비디지털 쓰기)</li>
+                <li><strong>검색</strong>: 웹 검색만 허용(AI 답변 차단)</li>
+                <li><strong>LLM</strong>: GPT-4o만 사용(웹 검색 금지)</li>
+              </ul>
+              <p class="note">세션4에서 집단 교차(브레인→LLM, LLM→브레인)로 전이 효과 관찰.</p>
+            </div>
+            <div>
+              <h3>측정 & 평가</h3>
+              <ul class="check">
+                <li>EEG(32채널, 500Hz) 유효 연결성(dDTF) 분석</li>
+                <li>작성물의 NLP 분석(n-gram, NER, 주제 온톨로지)</li>
+                <li>교사·AI 복수 채점, 인터뷰</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- FINDINGS -->
+        <section id="findings" class="card">
+          <div class="pill">결과</div>
+          <h2>핵심 결과</h2>
+          <div class="three">
+            <div class="card">
+              <h3>① 뇌 연결성</h3>
+              <p>외부 지원이 적을수록(브레인) 네트워크 동원이 크고 넓음. 검색은 중간, LLM은 가장 낮음.</p>
+            </div>
+            <div class="card">
+              <h3>② 기억/정확 인용</h3>
+              <p>LLM 집단은 자신의 문장을 정확히 <em>그대로</em> 인용하는 능력이 낮았고, 교차 세션에서도 약점이 지속됨.</p>
+            </div>
+            <div class="card">
+              <h3>③ 소유감·언어 다양성</h3>
+              <p>LLM 글은 서로 더 비슷해지는 경향(동질성↑). 브레인 집단은 소유감 보고치가 가장 높음.</p>
+            </div>
+          </div>
+
+          <h3 style="margin-top:12px">집단 비교 표</h3>
+          <table aria-label="집단 비교">
+            <thead>
+              <tr>
+                <th>지표</th>
+                <th>브레인</th>
+                <th>검색</th>
+                <th>LLM</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>뇌 연결성(dDTF)</td>
+                <td>높음(폭넓은 동원)</td>
+                <td>중간</td>
+                <td>낮음</td>
+              </tr>
+              <tr>
+                <td>정확 인용 능력</td>
+                <td>높음</td>
+                <td>중간</td>
+                <td>낮음(교차 후에도 약점 지속)</td>
+              </tr>
+              <tr>
+                <td>소유감(Self-ownership)</td>
+                <td>높음(안정)</td>
+                <td>중간</td>
+                <td>낮음/분열 보고</td>
+              </tr>
+              <tr>
+                <td>언어적 다양성</td>
+                <td>다양(거리 큼)</td>
+                <td>중간</td>
+                <td>동질성↑(서로 비슷)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout" style="margin-top:12px">
+            <strong>해석:</strong> LLM이 단기 성과(문장 다듬기, 구조화)는 돕지만, 학습 기술·기억·소유감에는 비용이 생길 수 있습니다. 이를 <em>인지 부채</em>로 이해할 수 있습니다.
+          </div>
+        </section>
+
+        <!-- STRENGTHS & LIMITS -->
+        <section id="strengths" class="card">
+          <div class="pill">평가</div>
+          <h2>방법의 강점과 한계</h2>
+          <div class="list">
+            <div class="card">
+              <h3>강점</h3>
+              <ul class="check">
+                <li>EEG·NLP·채점·인터뷰 등 다중 지표의 삼각검증</li>
+                <li>집단 교차 설계로 전이 효과 관찰</li>
+                <li>정성·정량 결과의 일관된 방향성</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>한계(해석 주의)</h3>
+              <ul class="warn">
+                <li>표본: 상위권 대학 중심 54명(외연 타당도 제한)</li>
+                <li>도구 제약 비대칭(GPT-4o만 vs 전체 웹 검색)</li>
+                <li>과제 특이성: 20분 에세이 한 종류</li>
+                <li>dDTF 해석의 다중 비교·기계론적 해석 위험</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLASSROOM -->
+        <section id="class" class="card">
+          <div class="pill">실천</div>
+          <h2>교실 적용 가이드(인지 부채를 줄이는 설계)</h2>
+          <ol class="check" style="padding-left:18px">
+            <li><strong>이중 모드 글쓰기</strong>: 브레인 초안 → AI 재구성 → 브레인 재작성(3단계 제출). 각 단계마다 <em>핵심 주장 1문장 + 근거 2개</em>를 암기·구술.</li>
+            <li><strong>인용 체크포인트</strong>: 제출 직전 구두평가 – “내 글 그대로 인용 2문장 말하기”.</li>
+            <li><strong>AI 사용 로그 제출</strong>: 프롬프트 기록·전후 비교본(소유감·과정 가시화).</li>
+            <li><strong>출처·근거 루브릭</strong>: 최소 2관점, 3차 출처 금지, 주장–증거 매칭 표 의무화.</li>
+            <li><strong>시간 배분 규칙</strong>: AI는 구조화·아이디어 정리·문장 다듬기로 한정. <u>핵심 주장 생성·예시 선택은 학생 몫</u>.</li>
+            <li><strong>지연 회상</strong>: 제출 24–72시간 후 AI 없이 5문장 요약 재제출.</li>
+          </ol>
+
+          <div class="two" style="margin-top:10px">
+            <div class="card">
+              <h3>루브릭 샘플(요약)</h3>
+              <table>
+                <thead>
+                  <tr><th>기준</th><th>A</th><th>B</th><th>C</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>핵심 주장 명료성</td><td>1문장에 논지·범위·조건 명확</td><td>대체로 명확</td><td>모호/누락</td></tr>
+                  <tr><td>증거 매칭</td><td>근거≥2, 출처 신뢰·직접성 높음</td><td>근거 2개, 일부 약함</td><td>근거 부족/부적합</td></tr>
+                  <tr><td>정확 인용</td><td>자기 문장 2문장 정확 인용</td><td>1문장 정확</td><td>정확 인용 실패</td></tr>
+                  <tr><td>AI 사용 투명성</td><td>프롬프트·수정 로그 충실</td><td>일부 제시</td><td>미제출/부실</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <h3>주장–증거 매칭 표 템플릿</h3>
+              <div class="code" id="tmpl-claim">
+주장: ______________________________
+근거1(출처/요지): __________________
+근거2(출처/요지): __________________
+반론 가능성 & 대응: ________________
+정확 인용 2문장: "_____________" / "_____________"
+              </div>
+              <div style="display:flex; gap:8px; margin-top:8px">
+                <button class="btn" data-copy="tmpl-claim">템플릿 복사</button>
+                <button class="btn" id="openNote">빈 노트 열기</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FUTURE WORK -->
+        <section id="future" class="card">
+          <div class="pill">연구 제안</div>
+          <h2>후속 연구 아이디어</h2>
+          <ul class="check">
+            <li>혼합 조건(LLM+검색) 및 설계형 프롬프트(근거·출처 강제) 비교</li>
+            <li>문제 해결·설명 생성·토론 반박 등 과제 확장</li>
+            <li>K-12, 교사 집단, 비영어권 표본 확장</li>
+            <li>키스트로크 로그, 초인지·몰입, 지연 기억(1주) 추가</li>
+            <li>집단 교차 표본 확대, 주제 무작위 재할당</li>
+          </ul>
+        </section>
+
+        <!-- CONCLUSION -->
+        <section id="conclusion" class="card">
+          <div class="pill">마무리</div>
+          <h2>결론</h2>
+          <p>AI는 강력한 <strong>문장·구조 보조</strong> 도구이지만, 학습자에게는 <em>인지 부채</em>가 남을 수 있습니다. 과정을 보이는 평가와 회상 중심 설계를 더하면, AI를 “마감 도우미”가 아닌 <strong>사고 촉진 도구</strong>로 전환할 수 있습니다.</p>
+          <div class="chips" style="margin-top:10px">
+            <span class="badge">핵심: 브레인 초안 → AI 보조 → 브레인 재작성</span>
+            <span class="badge">구두 인용 체크</span>
+            <span class="badge">프롬프트 로그</span>
+          </div>
+        </section>
+
+        <!-- APPENDIX -->
+        <section id="appendix" class="card">
+          <div class="pill">부록</div>
+          <h2>수업 자료 템플릿</h2>
+          <div class="two">
+            <div class="card">
+              <h3>프롬프트 기록지</h3>
+              <div class="code" id="tmpl-prompt">
+과제 주제: __________________________
+사용한 프롬프트(핵심만):
+1) _________________________________
+2) _________________________________
+3) _________________________________
+AI 응답에서 채택한 문장/구조: ______
+내가 수정/삭제한 이유: ______________
+              </div>
+              <button class="btn" data-copy="tmpl-prompt" style="margin-top:8px">복사</button>
+            </div>
+            <div class="card">
+              <h3>지연 회상 체크</h3>
+              <div class="code" id="tmpl-recall">
+제출 24–72시간 후, AI 없이 5문장 요약:
+1) _________________________________
+2) _________________________________
+3) _________________________________
+4) _________________________________
+5) _________________________________
+              </div>
+              <button class="btn" data-copy="tmpl-recall" style="margin-top:8px">복사</button>
+            </div>
+          </div>
+          <p class="note" style="margin-top:12px">출처: 업로드하신 PDF(<em>Your Brain on ChatGPT</em>)를 바탕으로 선생님 수업 상황에 맞게 재구성했습니다.</p>
+        </section>
+
+        <footer>
+          <div>© 2025. 수업 설계 요약 페이지. 필요 시 학교 로고/색상에 맞춰 커스터마이즈 가능합니다.</div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // 목차 하이라이팅
+    const tocLinks = document.querySelectorAll('.toc a');
+    const sections = [...document.querySelectorAll('main section')];
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const id = '#' + e.target.id;
+          tocLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')===id));
+        }
+      })
+    }, {threshold:.3});
+    sections.forEach(s=>io.observe(s));
+
+    // 복사 버튼
+    document.querySelectorAll('button[data-copy]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = btn.getAttribute('data-copy');
+        const el = document.getElementById(id);
+        navigator.clipboard.writeText(el.innerText).then(()=>{
+          btn.textContent = '복사됨!';
+          setTimeout(()=>btn.textContent='복사', 1200);
+        });
+      });
+    });
+
+    // 빈 노트 열기
+    document.getElementById('openNote')?.addEventListener('click', ()=>{
+      const w = window.open('', '_blank');
+      w.document.write('<pre style="font:14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding:16px">'+document.getElementById('tmpl-claim').innerText+'</pre>');
+      w.document.title = '주장–증거 매칭 노트';
+    });
+
+    // 프린트
+    document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+    // 다크 모드
+    const darkBtn = document.getElementById('darkBtn');
+    const root = document.documentElement;
+    const setDark = (on)=>{
+      root.classList.toggle('dark', on);
+      darkBtn.textContent = on ? '라이트 모드' : '다크 모드';
+      localStorage.setItem('dark', on ? '1':'0');
+    }
+    setDark(localStorage.getItem('dark')==='1');
+    darkBtn.addEventListener('click', ()=> setDark(!root.classList.contains('dark')));
+  </script>
+</body>
+</html>
